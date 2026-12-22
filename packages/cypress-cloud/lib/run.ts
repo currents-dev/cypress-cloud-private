@@ -25,7 +25,12 @@ import { reportTasks, runTillDoneOrCancelled } from "./runner";
 import { shutdown } from "./shutdown";
 import { getSpecFiles } from "./specMatcher";
 import { ConfigState, ExecutionState } from "./state";
-import { _currentsVersion, _cypressVersion, setRunId } from "./state/global";
+import {
+  _currentsVersion,
+  _cypressVersion,
+  setRecordKey,
+  setRunId,
+} from "./state/global";
 import { printWarnings } from "./warnings";
 import { startWSS } from "./ws";
 
@@ -48,6 +53,7 @@ export async function run(params: CurrentsRunParameters = {}) {
 
   const validatedParams = await validateParams(params);
   setAPIBaseUrl(validatedParams.cloudServiceUrl);
+  setRecordKey(validatedParams.recordKey);
 
   if (!isCurrents()) {
     console.log(getLegalNotice());
